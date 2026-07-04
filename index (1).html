@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Khushuu, My Favorite Human ❤️</title>
+    <!-- Canvas Confetti Engine for Cinematic Reward Animations -->
+    <script src="https://jsdelivr.net"></script>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #ffeef2 0%, #fff0f3 50%, #f7d6e0 100%);
+            --card-white: #ffffff;
+            --rose-primary: #ff4d6d;
+            --rose-dark: #c9184a;
+            --purple-accent: #7209b7;
+            --text-main: #2b2d42;
+            --soft-shadow: 0 20px 40px rgba(255, 77, 109, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Background Ambient Particles */
+        .ambient-heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.15);
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatBackground 12s linear infinite;
+        }
+
+        /* Responsive Application Chassis */
+        .stage-container {
+            background: var(--card-white);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px 30px;
+            border-radius: 32px;
+            box-shadow: var(--soft-shadow);
+            text-align: center;
+            display: none;
+            z-index: 10;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            animation: cardEntrance 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .stage-container.active {
+            display: block;
+        }
+
+        h1 { font-size: 2.2rem; color: var(--rose-dark); margin-bottom: 20px; font-weight: 800; }
+        h2 { font-size: 1.6rem; color: var(--purple-accent); margin-bottom: 20px; font-weight: 700; }
+        p { font-size: 1.05rem; line-height: 1.6; color: #4a4e69; margin-bottom: 25px; }
+
+        /* Premium Navigation Buttons Control Matrix */
+        .nav-btn {
+            background: linear-gradient(135deg, var(--rose-primary) 0%, var(--rose-dark) 100%);
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+            margin-top: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(255, 77, 109, 0.5);
+        }
+
+        .nav-btn:disabled {
+            background: #cbd5e1;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Stage 2: Pinterest Visual Polish */
+        .img-frame {
+            overflow: hidden;
+            border-radius: 24px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .pinterest-img {
+            width: 100%;
+            height: auto;
+            max-height: 380px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+        .img-frame:hover .pinterest-img {
+            transform: scale(1.06);
+        }
+
+        /* Stage 3: Interactive Reasons Tap Cards */
+        .interactive-deck {
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .reason-card {
+            background: #fff5f6;
+            padding: 16px 20px;
+            border-radius: 16px;
+            text-align: left;
+            border-left: 4px solid var(--rose-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .reason-card.revealed {
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe3e8 100%);
+            transform: translateX(5px);
+        }
+        .reason-content {
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+        .reason-blur {
+            filter: blur(5px);
+            user-select: none;
+            color: rgba(0,0,0,0.1);
+        }
+        .tap-indicator {
+            font-size: 0.85rem;
+            color: var(--rose-primary);
+            font-weight: bold;
+        }
+
+        /* Stage 4: Live Metric Love Engine */
+        .clicker-canvas-box {
+            position: relative;
+            padding: 30px 0;
+            background: #fff5f6;
+            border-radius: 24px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .heart-click-target {
+            font-size: 90px;
+            display: inline-block;
+            transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .heart-click-target:active { transform: scale(0.8); }
+        
+        .progress-container {
+            width: 80%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            margin: 15px auto;
+            overflow: hidden;
+        }
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--rose-primary), var(--rose-dark));
+            border-radius: 10px;
+            transition: width 0.2s ease;
+        }
+
+        /* Stage 5: Wheel Components UI Refresh */
+        .wheel-wrapper {
+            position: relative;
+            margin: 25px auto;
+            width: 260px;
+            height: 260px;
+        }
+        #wheelCanvas { border-radius: 50%; box-shadow: 0 10px 30px rgba(114, 9, 183, 0.2); }
+        .wheel-pointer {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0; height: 0;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-top: 24px solid var(--purple-accent);
+            z-index: 10;
+        }
+
+        /* Stage 6: Mock Cinematic Frame Player */
+        .theater-wrapper {
+            background: #111424;
+            padding: 10px;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+            margin-bottom: 20px;
+        }
+        .video-box {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0; overflow: hidden;
+            border-radius: 12px;
+        }
+        .video-box iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+        /* Stage 7: Immersive Moon Orbit Render Space */
+        .moon-card-space {
+            background: radial-gradient(circle at center, #1b203e 0%, #0b0d19 100%);
+            color: #f4f5f6;
+            padding: 35px 25px;
+            border-radius: 24px;
+            margin: 20px 0;
+            box-shadow: 0 15px 35px rgba(11, 13, 25, 0.3);
+        }
+        .moon-orb {
+            font-size: 80px;
+            margin-bottom: 15px;
+            display: inline-block;
+            transition: transform 0.5s ease;
+            filter: drop-shadow(0 0 12px rgba(255,255,255,0.15));
+        }
+        .moon-card-space:hover .moon-orb {
+            transform: rotate(20deg) scale(1.05);
+        }
+
+        /* Stage 8: Secure Gate Matrix and Shake Sequences */
+        .gate-matrix-wrapper { margin: 25px 0; }
+        .passcode-field {
+            width: 85%;
+            padding: 14px 24px;
+            font-size: 1.1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            outline: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        .passcode-field:focus {
+            border-color: var(--rose-primary);
+            box-shadow: 0 0 15px rgba(255, 77, 109, 0.25);
+        }
+        .shake { animation: shakeInput 0.4s ease-in-out; border-color: var(--rose-dark) !important; }
+        
+        .romantic-parchment {
+            display: none;
+            background: #fffdf9;
+            border: 1px solid #f1e3c3;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: left;
+            margin-top: 20px;
+            box-shadow: inset 0 0 20px rgba(229, 198, 135, 0.1);
+            line-height: 1.7;
+            animation: elementReveal 0.8s ease forwards;
+        }
+
+        /* Keyframe System Configurations */
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: scale(0.92) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes floatBackground {
+            0% { transform: translateY(105vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) translateX(50px) rotate(360deg); opacity: 0; }
+        }
+        @keyframes shakeInput {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        @keyframes elementReveal {
